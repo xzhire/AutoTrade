@@ -1,0 +1,8 @@
+# Vacuum journal logs daily at 2 AM
+0 2 * * * journalctl --vacuum-size=200M >> /var/log/journal-cleanup.log 2>&1
+
+# Cleanup database candles daily at 3:30 AM
+30 3 * * * cd /root/cryptoai && /root/cryptoai/venv/bin/python cleanup_old_candles.py --days 3 --yes >> /root/cryptoai/cleanup.log 2>&1
+
+# Weekly comprehensive cleanup every Sunday at 3 AM
+0 3 * * 0 /root/weekly_cleanup.sh >> /root/cleanup_weekly.log 2>&1
